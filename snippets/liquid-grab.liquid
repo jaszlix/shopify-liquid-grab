@@ -105,6 +105,15 @@
     });
   };
 
+  // ---------------------------------------------------------------- Overlay visibility
+  // React Grab renders its toolbar, highlight and labels inside a shadow root on
+  // <div data-react-grab>. That host has no light-DOM children, so it matches :empty,
+  // and themes with `div:empty { display: none }` (Dawn and themes built on it) hide
+  // the whole UI.
+  var style = document.createElement('style');
+  style.textContent = 'div[data-react-grab]:empty { display: block !important; }';
+  document.head.appendChild(style);
+
   // ---------------------------------------------------------------- React Grab plugin
   var plugin = {
     name: 'shopify-liquid-grab',
